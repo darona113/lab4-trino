@@ -1,0 +1,15 @@
+SELECT 'postgres_source_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM postgresql.public.mock_data;
+SELECT 'clickhouse_source_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.raw.mock_data;
+SELECT 'dim_customer_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.lab4.dim_customer;
+SELECT 'dim_seller_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.lab4.dim_seller;
+SELECT 'dim_supplier_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.lab4.dim_supplier;
+SELECT 'dim_store_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.lab4.dim_store;
+SELECT 'dim_product_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.lab4.dim_product;
+SELECT 'dim_date_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.lab4.dim_date;
+SELECT 'fact_sales_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.lab4.fact_sales;
+SELECT 'report_sales_by_products_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.marts.report_sales_by_products;
+SELECT 'report_sales_by_customers_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.marts.report_sales_by_customers;
+SELECT 'report_sales_by_time_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.marts.report_sales_by_time;
+SELECT 'report_sales_by_stores_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.marts.report_sales_by_stores;
+SELECT 'report_sales_by_suppliers_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.marts.report_sales_by_suppliers;
+SELECT 'report_product_quality_rows' AS check_name, CAST(COUNT(*) AS VARCHAR) AS check_value FROM clickhouse.marts.report_product_quality;

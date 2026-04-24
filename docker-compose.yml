@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: lab4_postgres
+    environment:
+      POSTGRES_DB: labdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/postgres:/docker-entrypoint-initdb.d
+      - ./data/postgres:/data/postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d labdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.3
+    container_name: lab4_clickhouse
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - ./sql/clickhouse:/docker-entrypoint-initdb.d
+      - ./data/clickhouse:/data/clickhouse
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user default --password clickhouse --query 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  trino:
+    image: trinodb/trino:480
+    container_name: lab4_trino
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./trino/etc:/etc/trino
+      - ./sql/trino:/opt/trino/sql
+      - ./scripts:/opt/trino/scripts
+    healthcheck:
+      test: ["CMD-SHELL", "trino --server http://localhost:8080 --execute 'SELECT 1' >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  trino-runner:
+    image: trinodb/trino:480
+    container_name: lab4_trino_runner
+    depends_on:
+      trino:
+        condition: service_healthy
+    volumes:
+      - ./sql/trino:/opt/trino/sql
+      - ./scripts:/opt/trino/scripts
+    entrypoint: ["/bin/sh", "/opt/trino/scripts/run_all.sh"]
