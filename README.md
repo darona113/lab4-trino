@@ -1,6 +1,5 @@
 # Лабораторная работа №4 — ETL с помощью Trino
 
-Готовый проект для сдачи по теме: перенос данных из PostgreSQL и ClickHouse через Trino в модель звезда в ClickHouse и построение 6 витрин.
 
 ## Что внутри
 
@@ -128,15 +127,6 @@ docker exec -it lab4_trino /bin/sh /opt/trino/scripts/rerun_trino.sh
 - Host: `localhost`
 - Port: `8080`
 - Catalogs: `postgresql`, `clickhouse`
-
-## Что показать при сдаче
-
-1. `docker-compose.yml`
-2. 10 CSV-файлов в репозитории
-3. Загрузку 5000 строк в PostgreSQL и 5000 строк в ClickHouse
-4. SQL Trino для построения `lab4.*`
-5. SQL Trino для построения `marts.*`
-6. Проверки и итоговые выборки
 
 ## Быстрые команды для проверки
 
